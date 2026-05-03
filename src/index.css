@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-nunito bg-[#050505] text-gray-200 selection:bg-primary selection:text-white overflow-x-hidden;
+  }
+}
+
+*:not(input):not(textarea) {
+  caret-color: transparent;
+}
+
+/* INPUT FIX */
+input,
+textarea {
+  caret-color: auto;
+}
+
+@layer components {
+  .btn-primary {
+    @apply relative px-8 py-4 bg-gold-gradient text-white font-bold rounded-full overflow-hidden transition-all duration-500 hover:shadow-[0_0_40px_rgba(182, 141, 64, 0.4)] hover:scale-105 active:scale-95 z-10;
+  }
+
+  .btn-primary::before {
+    content: '';
+    @apply absolute inset-0 bg-white/20 translate-y-full transition-transform duration-500 -z-10 rounded-full;
+  }
+
+  .btn-primary:hover::before {
+    @apply translate-y-0;
+  }
+
+  .btn-outline {
+    @apply relative px-8 py-4 border border-white/20 text-white font-bold rounded-full overflow-hidden transition-all duration-500 hover:border-primary hover:text-primary active:scale-95 z-10 backdrop-blur-sm;
+  }
+
+  .btn-outline::before {
+    content: '';
+    @apply absolute inset-0 bg-primary/10 -translate-x-full transition-transform duration-500 -z-10;
+  }
+
+  .btn-outline:hover::before {
+    @apply translate-x-0;
+  }
+
+  .section-title {
+    @apply text-5xl md:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-gray-500 mb-6 tracking-tight;
+  }
+
+  .section-subtitle {
+    @apply text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-16 font-light leading-relaxed;
+  }
+
+  .glass-panel {
+    @apply bg-white/[0.03] backdrop-blur-2xl border border-white/[0.05] shadow-2xl;
+  }
+}
+
+/* Custom Utilities */
+.text-gradient {
+  @apply bg-gold-gradient bg-clip-text text-transparent;
+}
+
+.floating-btn {
+  @apply fixed bottom-8 right-8 z-50 flex flex-col gap-4;
+}
+
+/* Noise overlay for premium texture */
+.noise-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.04;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Hide scrollbar for horizontal scrolling areas */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
