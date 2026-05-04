@@ -75,16 +75,38 @@ const WhyUpvc = () => {
           />
 
           {/* ✅ CENTERED WINDOW (FIXED) */}
-          <div className="absolute bottom-0 left-0 w-full flex justify-center z-20 pointer-events-none">
-            <motion.img
-              src="/windowCROP.png"
-              alt="uPVC Window"
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1 }}
-              className="w-[85%] md:w-[70%] lg:w-[60%] object-contain"
-            />
-          </div>
+       <AnimatePresence mode="wait">
+  <motion.div
+    key={activeIndex + "-window"}
+    className="absolute bottom-0 left-0 w-full flex justify-center z-20 pointer-events-none"
+    
+    initial={{ opacity: 0, y: 200, scale: 0.9 }}
+    
+    animate={{ 
+      opacity: 1, 
+      y: 0, 
+      scale: 1,
+      transition: {
+        duration: 1.2,
+        delay: 0.4, // 👈 IMPORTANT (wait for bg to settle)
+        ease: [0.22, 1, 0.36, 1]
+      }
+    }}
+
+    exit={{ 
+      opacity: 0, 
+      y: 120, 
+      scale: 0.95,
+      transition: { duration: 0.5, ease: "easeIn" }
+    }}
+  >
+    <img
+      src="/windowCROP.png"
+      alt="uPVC Window"
+      className="w-[85%] md:w-[70%] lg:w-[60%] object-contain"
+    />
+  </motion.div>
+</AnimatePresence>
         </motion.div>
       </AnimatePresence>
 
