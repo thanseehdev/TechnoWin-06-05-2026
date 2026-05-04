@@ -1,28 +1,31 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PhoneCall, MessageCircle } from 'lucide-react';
+import { FaWhatsapp } from "react-icons/fa";
 
 const FloatingButtons = () => {
   return (
     <div className="floating-btn">
       {/* WhatsApp Button */}
-      <motion.a
-        href="https://wa.me/919876543210?text=Hi%20TECHNO%20WIN,%20I%20am%20interested%20in%20your%20products."
-        target="_blank"
-        rel="noopener noreferrer"
-        className="w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-lg hover:shadow-2xl hover:scale-110 transition-all duration-300 relative group z-50"
-        initial={{ opacity: 0, scale: 0 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 1 }}
-      >
-        <MessageCircle className="w-7 h-7" />
-        {/* Ping Animation */}
-        <span className="absolute inline-flex h-full w-full rounded-full bg-[#25D366] opacity-30 animate-ping -z-10"></span>
-        {/* Tooltip */}
-        <span className="absolute right-16 bg-white text-secondary px-3 py-1 rounded shadow-md text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-          Chat on WhatsApp
-        </span>
-      </motion.a>
+   <motion.a
+  href="https://wa.me/919876543210?text=Hi%20TECHNO%20WIN,%20I%20am%20interested%20in%20your%20products."
+  target="_blank"
+  rel="noopener noreferrer"
+  className="w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-lg hover:shadow-2xl hover:scale-110 transition-all duration-300 relative group z-50"
+  initial={{ opacity: 0, scale: 0 }}
+  animate={{ opacity: 1, scale: 1 }}
+  transition={{ delay: 1 }}
+>
+  <FaWhatsapp className="w-7 h-7" />
+
+  {/* Ping Animation */}
+  <span className="absolute inline-flex h-full w-full rounded-full bg-[#25D366] opacity-30 animate-ping -z-10"></span>
+
+  {/* Tooltip */}
+  <span className="absolute right-16 bg-white text-secondary px-3 py-1 rounded shadow-md text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+    Chat on WhatsApp
+  </span>
+</motion.a>
 
       {/* Call Now Button (Mobile Only, but we can show it generally or hide on large screens) */}
       <motion.a

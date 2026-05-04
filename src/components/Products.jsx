@@ -6,14 +6,14 @@ const Products = () => {
   const products = [
     {
       id: 'windows',
-      title: 'Architectural Windows',
+      title: 'uPVC Windows',
       image: '/images/upvc_windows_luxury_1777738507264.png',
       description: 'Engineered for seamless indoor-outdoor transition. Ultra-slim profiles paired with maximum thermal efficiency.',
       specs: ['Double & Triple Glazing', 'Multi-point Security', 'Acoustic Insulation']
     },
     {
       id: 'doors',
-      title: 'Statement Doors',
+      title: 'uPVC Doors',
       image: '/images/upvc_doors_premium_1777738613539.png',
       description: 'The definitive threshold. Crafting an imposing entrance while maintaining absolute security and weather resistance.',
       specs: ['Heavy-duty Hinges', 'Zero Threshold Options', 'Custom Finishes']

@@ -16,10 +16,10 @@ const ServiceCoverage = () => {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.8 }}
-                    className="w-full h-[350px] md:h-[450px] rounded-3xl overflow-hidden shadow-[0_20px_40px_-15px_rgba(0,0,0,0.08)]"
+                    className="w-full h-[350px] md:h-[450px] rounded-sm overflow-hidden shadow-[0_20px_40px_-15px_rgba(0,0,0,0.08)]"
                 >
                     <video
-                        src="/videos/upvc-demo.mp4"
+                        src="/videos/TECHNOWIN.mp4"
                         autoPlay
                         muted
                         loop
@@ -65,7 +65,7 @@ const ServiceCoverage = () => {
                         <div className="relative w-full h-[360px] mb-8">
 
                             <img
-                                src="/mapTB.png"
+                                src="/mapTB2.PNG"
                                 alt="South India Map"
                                 className="w-full h-full object-contain"
                             />

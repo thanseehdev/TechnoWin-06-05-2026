@@ -99,16 +99,16 @@ const Contact = () => {
           >
             <div className="space-y-12 mb-12">
               <div>
-                <h4 className="text-gray-500 uppercase tracking-widest text-xs font-bold mb-4">Headquarters</h4>
-                <p className="text-xl font-light text-gray-300">123 Industrial Area, Phase 1,<br/>New Delhi, India 110020</p>
+                <h4 className="text-gray-500 uppercase tracking-widest text-xs font-bold mb-4">Location</h4>
+                <p className="text-xl font-light text-gray-300">Street no 16, Velliyamparamba, Mattannur<br/>Kannur, Kerela 670702</p>
               </div>
               <div className="grid grid-cols-2 gap-8">
                 <div>
-                  <h4 className="text-gray-500 uppercase tracking-widest text-xs font-bold mb-4">Direct Line</h4>
-                  <p className="text-xl font-light text-gray-300">+91 98765 43210</p>
+                  <h4 className="text-gray-500 uppercase tracking-widest text-xs font-bold mb-4">Phone</h4>
+                  <p className="text-xl font-light text-gray-300">8547946367</p>
                 </div>
                 <div>
-                  <h4 className="text-gray-500 uppercase tracking-widest text-xs font-bold mb-4">Electronic Mail</h4>
+                  <h4 className="text-gray-500 uppercase tracking-widest text-xs font-bold mb-4">Email</h4>
                   <p className="text-xl font-light text-gray-300">info@technowin.com</p>
                 </div>
               </div>
@@ -118,9 +118,8 @@ const Contact = () => {
             <div className="w-full h-[300px] rounded-3xl overflow-hidden border border-white/5 relative group grayscale hover:grayscale-0 transition-all duration-700">
               <div className="absolute inset-0 bg-primary mix-blend-overlay opacity-20 group-hover:opacity-0 transition-opacity duration-700 pointer-events-none"></div>
               <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224345.83923192776!2d77.06889754725782!3d28.52758200617607!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd5b347eb62d%3A0x52c2b7494e204dce!2sNew%20Delhi%2C%20Delhi!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
-                width="100%" 
-                height="100%" 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3903.452044423027!2d75.54066257587806!3d11.943172736588862!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba43936564025df%3A0x4b7fc816fc813ff8!2sTECHNO%20WIN!5e0!3m2!1sen!2sin!4v1777888182136!5m2!1sen!2sin" 
+                className="w-full h-full" 
                 style={{ border: 0 }} 
                 allowFullScreen="" 
                 loading="lazy" 
