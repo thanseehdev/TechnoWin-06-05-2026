@@ -10,7 +10,7 @@
   }
 
   body {
-    @apply font-nunito bg-[#050505] text-gray-200 selection:bg-primary selection:text-white overflow-x-hidden;
+    @apply font-nunito bg-white text-secondary dark:bg-[#050505] dark:text-gray-200 selection:bg-primary selection:text-white transition-colors duration-300;
   }
 }
 
@@ -39,7 +39,7 @@ textarea {
   }
 
   .btn-outline {
-    @apply relative px-8 py-4 border border-white/20 text-white font-bold rounded-full overflow-hidden transition-all duration-500 hover:border-primary hover:text-primary active:scale-95 z-10 backdrop-blur-sm;
+    @apply relative px-8 py-4 border border-secondary/20 dark:border-white/20 text-secondary dark:text-white font-bold rounded-full overflow-hidden transition-all duration-500 hover:border-primary hover:text-primary active:scale-95 z-10 backdrop-blur-sm;
   }
 
   .btn-outline::before {
@@ -52,15 +52,15 @@ textarea {
   }
 
   .section-title {
-    @apply text-5xl md:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-gray-500 mb-6 tracking-tight;
+    @apply text-5xl md:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-secondary via-gray-700 to-gray-400 dark:from-white dark:via-gray-200 dark:to-gray-500 mb-6 tracking-tight;
   }
 
   .section-subtitle {
-    @apply text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-16 font-light leading-relaxed;
+    @apply text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-16 font-light leading-relaxed;
   }
 
   .glass-panel {
-    @apply bg-white/[0.03] backdrop-blur-2xl border border-white/[0.05] shadow-2xl;
+    @apply bg-secondary/[0.03] dark:bg-white/[0.03] backdrop-blur-2xl border border-secondary/[0.05] dark:border-white/[0.05] shadow-2xl;
   }
 }
 
@@ -89,6 +89,11 @@ textarea {
 }
 
 .hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+hide-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }

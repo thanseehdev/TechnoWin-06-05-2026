@@ -51,7 +51,7 @@ const WhyUpvc = () => {
   ];
 
   return (
-    <section className="relative h-[100vh] min-h-[600px] w-full overflow-hidden bg-black flex items-center justify-center">
+    <section className="relative h-[100vh] min-h-[600px] w-full overflow-hidden bg-white dark:bg-black flex items-center justify-center transition-colors duration-300">
 
       {/* Background */}
       <AnimatePresence mode="popLayout">
@@ -64,8 +64,8 @@ const WhyUpvc = () => {
           className="absolute inset-0 z-0"
         >
           {/* overlays */}
-          <div className="absolute inset-0 bg-black/40 z-10" />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/80 z-10" />
+          <div className="absolute inset-0 bg-white/40 dark:bg-black/40 z-10" />
+          <div className="absolute inset-0 bg-gradient-to-b from-white/60 via-transparent to-white/80 dark:from-black/60 dark:via-transparent dark:to-black/80 z-10" />
 
           {/* background image */}
           <img
@@ -75,38 +75,38 @@ const WhyUpvc = () => {
           />
 
           {/* ✅ CENTERED WINDOW (FIXED) */}
-       <AnimatePresence mode="wait">
-  <motion.div
-    key={activeIndex + "-window"}
-    className="absolute bottom-0 left-0 w-full flex justify-center z-20 pointer-events-none"
-    
-    initial={{ opacity: 0, y: 200, scale: 0.9 }}
-    
-    animate={{ 
-      opacity: 1, 
-      y: 0, 
-      scale: 1,
-      transition: {
-        duration: 1.2,
-        delay: 0.4, // 👈 IMPORTANT (wait for bg to settle)
-        ease: [0.22, 1, 0.36, 1]
-      }
-    }}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeIndex + "-window"}
+              className="absolute bottom-0 left-0 w-full flex justify-center z-20 pointer-events-none"
 
-    exit={{ 
-      opacity: 0, 
-      y: 120, 
-      scale: 0.95,
-      transition: { duration: 0.5, ease: "easeIn" }
-    }}
-  >
-    <img
-      src="/windowCROP.png"
-      alt="uPVC Window"
-      className="w-[85%] md:w-[70%] lg:w-[60%] object-contain"
-    />
-  </motion.div>
-</AnimatePresence>
+              initial={{ opacity: 0, y: 200, scale: 0.9 }}
+
+              animate={{
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                transition: {
+                  duration: 1.2,
+                  delay: 0.4, // 👈 IMPORTANT (wait for bg to settle)
+                  ease: [0.22, 1, 0.36, 1]
+                }
+              }}
+
+              exit={{
+                opacity: 0,
+                y: 120,
+                scale: 0.95,
+                transition: { duration: 0.5, ease: "easeIn" }
+              }}
+            >
+              <img
+                src="/windowCROP.png"
+                alt="uPVC Window"
+                className="w-[85%] md:w-[70%] lg:w-[60%] object-contain"
+              />
+            </motion.div>
+          </AnimatePresence>
         </motion.div>
       </AnimatePresence>
 
@@ -123,9 +123,9 @@ const WhyUpvc = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/30 backdrop-blur-sm mb-6"
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-secondary/30 dark:border-white/30 backdrop-blur-sm mb-6"
             >
-              <span className="text-white/90 text-xs md:text-sm tracking-widest uppercase font-semibold">
+              <span className="text-secondary/90 dark:text-white/90 text-xs md:text-sm tracking-widest uppercase font-semibold">
                 {features[activeIndex].subtitle}
               </span>
             </motion.div>
@@ -139,7 +139,7 @@ const WhyUpvc = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white leading-[1.1] tracking-tight drop-shadow-2xl"
+              className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-secondary dark:text-white leading-[1.1] tracking-tight drop-shadow-2xl"
             >
               {features[activeIndex].title}
             </motion.h2>
@@ -149,7 +149,7 @@ const WhyUpvc = () => {
 
         {/* Navigation */}
         <div className="absolute bottom-12 left-1/2 -translate-x-1/2 z-40">
-          <div className="flex items-center gap-2 p-2 bg-white rounded-full shadow-2xl">
+          <div className="flex items-center gap-2 p-2 bg-white dark:bg-secondary rounded-full shadow-2xl border border-secondary/10 dark:border-white/10">
             {features.map((feature, index) => (
               <button
                 key={feature.id}

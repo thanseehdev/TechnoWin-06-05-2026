@@ -14,7 +14,7 @@ import ServiceCoverage from './components/VM';
 
 function App() {
   return (
-    <div className="bg-white min-h-screen text-secondary">
+    <div className="min-h-screen">
       <Navbar />
       <Hero />
       <About />
