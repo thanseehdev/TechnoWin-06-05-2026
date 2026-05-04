@@ -10,6 +10,7 @@ import Reviews from './components/Reviews';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import FloatingButtons from './components/FloatingButtons';
+import ServiceCoverage from './components/VM';
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
       <WhyUpvc />
       <Gallery />
       <Reviews />
+      <ServiceCoverage />
       <Contact />
       <Footer />
       <FloatingButtons />
