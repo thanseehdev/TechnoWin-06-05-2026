@@ -145,9 +145,9 @@ export default function ProductPage2() {
 
   return (
     <>
-      <Navbar />
+  
 
-      <main className="min-h-screen bg-white text-slate-900 font-nunito pt-24">
+      <main className="min-h-screen bg-white text-slate-900 font-nunito ">
         {/* HEADER */}
         <section className="px-5 md:px-10 lg:px-16 py-10 border-b border-slate-200">
           <div className="max-w-7xl mx-auto grid lg:grid-cols-[1fr_0.7fr] gap-6 items-end">

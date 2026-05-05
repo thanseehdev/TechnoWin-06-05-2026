@@ -75,43 +75,54 @@ const ServiceCoverage = () => {
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="relative"
+            className="relative group"
           >
-            {/* 👇 group added here */}
-            <div className="relative rounded-sm overflow-hidden bg-white dark:bg-white/5 border border-secondary/10 dark:border-white/10 p-6 group shadow-xl">
+            <div className="relative rounded-xl overflow-hidden bg-[#eef3ef] p-6">
 
-              <img
-                src="/mapTB2.PNG"
-                alt="Map"
-                className="w-full h-[360px] object-contain mx-auto opacity-90"
-              />
+  {/* MAP IMAGE */}
+  <img
+    src="/mapTB4.png"
+    alt="Kerala Map"
+    className="w-full h-[420px] object-contain mx-auto"
+  />
 
-              {/* MARKERS */}
-              {locations.map((item, i) => (
-                <div
-                  key={i}
-                  className="absolute"
-                  style={{ top: item.top, left: item.left }}
-                >
-                  {/* dot */}
-                  <span className="w-2 h-2 bg-primary rounded-full block animate-ping"></span>
-                  <span className="w-2 h-2 bg-primary rounded-full absolute top-0"></span>
+ <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
 
-                  {/* label (ALL show on map hover) */}
-                  <div
-                    className="absolute left-3 top-[-8px] opacity-0 group-hover:opacity-100 transition duration-300 pointer-events-none"
-                    style={{ transitionDelay: `${i * 80}ms` }} // nice stagger
-                  >
-                    <div className="bg-white dark:bg-black/90 text-secondary dark:text-white text-[10px] px-2 py-1 rounded whitespace-nowrap border border-secondary/10 dark:border-white/10 shadow-lg">
-                      {item.name}
-                    </div>
-                  </div>
-                </div>
-              ))}
+<div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
 
-            </div>
+<div className="absolute bottom-8 left-8 max-w-xs">
+
+  {/* subtle top line */}
+  <div className="w-8 h-[2px] bg-primary mb-3"></div>
+
+  {/* main text */}
+  <h2 className="text-base md:text-lg font-medium text-white leading-relaxed">
+    Trusted uPVC & System Aluminium
+    <span className="block text-white/80">
+      Windows & Doors Manufacturer
+    </span>
+  </h2>
+
+  {/* location */}
+  <p className="text-[11px] tracking-widest uppercase text-primary/90 mt-3">
+    Kochi · Ernakulam
+  </p>
+
+</div>
+
+  {/* OTHER MARKERS */}
+  {locations.map((item, i) => (
+    <div
+      key={i}
+      className="absolute"
+      style={{ top: item.top, left: item.left }}
+    >
+      <span className="w-2 h-2 bg-black/70 rounded-full"></span>
+    </div>
+  ))}
+
+</div>
           </motion.div>
 
           {/* RIGHT SIDE */}

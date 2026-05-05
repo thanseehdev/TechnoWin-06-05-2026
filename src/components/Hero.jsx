@@ -28,11 +28,11 @@ const Hero = () => {
             className="w-full h-full"
           >
             <img
-              src="https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&q=80&w=2500"
+              src="/heroIMG.jpeg"
               alt="Luxury Architecture"
               className="w-full h-full object-cover object-center"
             />
-            {/* Elegant Vignette & Gradient Overlay */}
+            Elegant Vignette & Gradient Overlay
             <div className="absolute inset-0 bg-gradient-to-r from-white via-white/80 dark:from-[#050505] dark:via-[#050505]/80 to-transparent w-full md:w-[80%]"></div>
             <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent dark:from-[#050505] dark:via-transparent to-white/40 dark:to-[#050505]/40"></div>
           </motion.div>
