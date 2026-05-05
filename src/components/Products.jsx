@@ -1,20 +1,24 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
+import { useNavigate } from "react-router-dom";
 
 const Products = () => {
+
+  const navigate = useNavigate(); // ✅ navigation hook
+
   const products = [
     {
-      id: 'windows',
+      id: 'windows', // ✅ fixed (was windows)
       title: 'uPVC Windows',
-      image: '/images/upvc_windows_luxury_1777738507264.png',
+      image: '/images/uPVC_Window.png',
       description: 'Engineered for seamless indoor-outdoor transition. Ultra-slim profiles paired with maximum thermal efficiency.',
       specs: ['Double & Triple Glazing', 'Multi-point Security', 'Acoustic Insulation']
     },
     {
-      id: 'doors',
+      id: 'doors', // ✅ fixed (was doors)
       title: 'uPVC Doors',
-      image: '/images/upvc_doors_premium_1777738613539.png',
+      image: '/images/uPVC_Door.png',
       description: 'The definitive threshold. Crafting an imposing entrance while maintaining absolute security and weather resistance.',
       specs: ['Heavy-duty Hinges', 'Zero Threshold Options', 'Custom Finishes']
     }
@@ -50,8 +54,11 @@ const Products = () => {
               className={`flex flex-col gap-12 lg:gap-20 items-center ${index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'}`}
             >
 
-              {/* Image Side - Massive Scale */}
-              <div className="w-full lg:w-3/5 group cursor-pointer relative">
+              {/* Image Side */}
+              <div
+                className="w-full lg:w-3/5 group cursor-pointer relative"
+                onClick={() => navigate(`/${product.id}`)} // ✅ navigation here
+              >
                 <div className="relative h-[60vh] md:h-[80vh] w-full overflow-hidden">
                   <motion.div
                     whileHover={{ scale: 1.05 }}
@@ -65,10 +72,8 @@ const Products = () => {
                     />
                   </motion.div>
 
-                  {/* Subtle Grain Overlay */}
                   <div className="absolute inset-0 bg-black/20 mix-blend-overlay pointer-events-none"></div>
 
-                  {/* Explore Button Overlay */}
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none z-20">
                     <div className="w-32 h-32 rounded-full backdrop-blur-md bg-white/5 border border-white/20 flex flex-col items-center justify-center text-white scale-50 group-hover:scale-100 transition-transform duration-700 ease-out">
                       <span className="text-xs tracking-[0.2em] font-bold uppercase mb-1">Explore</span>
@@ -77,13 +82,12 @@ const Products = () => {
                   </div>
                 </div>
 
-                {/* Index Number */}
                 <div className={`absolute -top-12 ${index % 2 === 0 ? '-left-8' : '-right-8'} text-[150px] font-extrabold text-secondary/[0.05] dark:text-white/[0.03] pointer-events-none leading-none select-none z-0`}>
                   0{index + 1}
                 </div>
               </div>
 
-              {/* Text Side - Ultra Clean */}
+              {/* Text Side */}
               <div className="w-full lg:w-2/5 flex flex-col justify-center">
                 <h3 className="text-4xl md:text-5xl font-extrabold text-secondary dark:text-white mb-8 tracking-tight">
                   {product.title}
@@ -96,7 +100,9 @@ const Products = () => {
                   {product.specs.map((spec, i) => (
                     <li key={i} className="flex items-center gap-6 group">
                       <span className="w-8 h-[1px] bg-gray-200 dark:bg-gray-800 group-hover:bg-primary group-hover:w-16 transition-all duration-500"></span>
-                      <span className="text-sm tracking-widest uppercase font-bold text-gray-400 dark:text-gray-500 group-hover:text-secondary dark:group-hover:text-white transition-colors duration-500">{spec}</span>
+                      <span className="text-sm tracking-widest uppercase font-bold text-gray-400 dark:text-gray-500 group-hover:text-secondary dark:group-hover:text-white transition-colors duration-500">
+                        {spec}
+                      </span>
                     </li>
                   ))}
                 </ul>

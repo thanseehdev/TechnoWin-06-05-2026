@@ -1,33 +1,20 @@
-import React from 'react';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import About from './components/About';
-import Products from './components/Products';
-import Services from './components/Services';
-import WhyUpvc from './components/WhyUpvc';
-import Gallery from './components/Gallery';
-import Reviews from './components/Reviews';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
-import FloatingButtons from './components/FloatingButtons';
-import ServiceCoverage from './components/VM';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+
+import Home from "./pages/Home"; // move your current page into this
+import ProductD from "./components/ProductD";
+import ScrollToTop from "./components/ScrollToTop";
+import ProductW from "./components/ProductW";
 
 function App() {
   return (
-    <div className="min-h-screen">
-      <Navbar />
-      <Hero />
-      <About />
-      <Products />
-      <Services />
-      <WhyUpvc />
-      <Gallery />
-      <Reviews />
-      <ServiceCoverage />
-      <Contact />
-      <Footer />
-      <FloatingButtons />
-    </div>
+    <Router>
+      <ScrollToTop/>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/doors" element={<ProductD />} />
+        <Route path="/windows" element={<ProductW/>}/>
+      </Routes>
+    </Router>
   );
 }
 

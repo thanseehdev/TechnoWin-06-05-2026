@@ -17,7 +17,7 @@ const About = () => {
 
       {/* Background Typography */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full overflow-hidden pointer-events-none opacity-[0.05] dark:opacity-[0.02] z-0">
-        <h2 className="text-[20vw] font-extrabold whitespace-nowrap text-center text-secondary dark:text-white">EXCELLENCE</h2>
+        <h2 className="text-[20vw] font-extrabold whitespace-nowrap text-center text-secondary dark:text-white">uPVC Windows & Doors</h2>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
