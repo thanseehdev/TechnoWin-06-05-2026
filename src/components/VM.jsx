@@ -80,49 +80,46 @@ const ServiceCoverage = () => {
           >
             <div className="relative rounded-xl overflow-hidden bg-[#eef3ef] p-6">
 
-  {/* MAP IMAGE */}
-  <img
-    src="/mapTB4.png"
-    alt="Kerala Map"
-    className="w-full h-[420px] object-contain mx-auto"
-  />
+              {/* MAP IMAGE */}
+              <img
+                src="/mapTB4.png"
+                alt="Kerala Map"
+                className="w-full h-[420px] object-contain mx-auto grayscale"
+              />
 
- <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+              <div className="absolute bottom-8 left-8 max-w-xs">
 
-<div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent"></div>
+                {/* subtle top line */}
+                <div className="w-8 h-[2px] bg-primary mb-3"></div>
 
-<div className="absolute bottom-8 left-8 max-w-xs">
+                {/* main text */}
+                <h2 className="text-base md:text-lg font-medium text-white leading-relaxed">
+                  Trusted uPVC & System Aluminium
+                  <span className="block text-white/80">
+                    Windows & Doors Manufacturer
+                  </span>
+                </h2>
 
-  {/* subtle top line */}
-  <div className="w-8 h-[2px] bg-primary mb-3"></div>
+                {/* location */}
+                <p className="text-[11px] tracking-widest uppercase text-primary/90 mt-3">
+                  Kochi · Ernakulam
+                </p>
 
-  {/* main text */}
-  <h2 className="text-base md:text-lg font-medium text-white leading-relaxed">
-    Trusted uPVC & System Aluminium
-    <span className="block text-white/80">
-      Windows & Doors Manufacturer
-    </span>
-  </h2>
+              </div>
 
-  {/* location */}
-  <p className="text-[11px] tracking-widest uppercase text-primary/90 mt-3">
-    Kochi · Ernakulam
-  </p>
+              {/* OTHER MARKERS */}
+              {locations.map((item, i) => (
+                <div
+                  key={i}
+                  className="absolute"
+                  style={{ top: item.top, left: item.left }}
+                >
+                  <span className="w-2 h-2 bg-black/70 rounded-full"></span>
+                </div>
+              ))}
 
-</div>
-
-  {/* OTHER MARKERS */}
-  {locations.map((item, i) => (
-    <div
-      key={i}
-      className="absolute"
-      style={{ top: item.top, left: item.left }}
-    >
-      <span className="w-2 h-2 bg-black/70 rounded-full"></span>
-    </div>
-  ))}
-
-</div>
+            </div>
           </motion.div>
 
           {/* RIGHT SIDE */}

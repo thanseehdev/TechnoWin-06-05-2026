@@ -28,7 +28,7 @@ const Hero = () => {
             className="w-full h-full"
           >
             <img
-              src="/heroIMG.jpeg"
+              src="/heroIMG.jpg"
               alt="Luxury Architecture"
               className="w-full h-full object-cover object-center"
             />
