@@ -51,7 +51,7 @@ const WhyUpvc = () => {
   ];
 
   return (
-    <section className="relative h-[100vh] min-h-[600px] w-full overflow-hidden bg-white dark:bg-black flex items-center justify-center transition-colors duration-300">
+    <section className="relative min-h-screen w-full overflow-hidden bg-white dark:bg-black flex items-center justify-center transition-colors duration-300">
 
       {/* Background */}
       <AnimatePresence mode="popLayout">
@@ -60,7 +60,7 @@ const WhyUpvc = () => {
           initial={{ opacity: 0, scale: 1.05 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 1.5, ease: "easeInOut" }}
+          transition={{ duration: 1.2, ease: "easeInOut" }}
           className="absolute inset-0 z-0"
         >
           {/* overlays */}
@@ -74,25 +74,23 @@ const WhyUpvc = () => {
             className="w-full h-full object-cover"
           />
 
-          {/* ✅ CENTERED WINDOW (FIXED) */}
+          {/* Window Image */}
           <AnimatePresence mode="wait">
             <motion.div
               key={activeIndex + "-window"}
-              className="absolute bottom-0 left-0 w-full flex justify-center z-20 pointer-events-none"
+              className="absolute bottom-0 md:bottom-[-20px] left-0 w-full flex justify-center z-20 pointer-events-none"
 
               initial={{ opacity: 0, y: 200, scale: 0.9 }}
-
               animate={{
                 opacity: 1,
                 y: 0,
                 scale: 1,
                 transition: {
                   duration: 1.2,
-                  delay: 0.4, // 👈 IMPORTANT (wait for bg to settle)
+                  delay: 0.4,
                   ease: [0.22, 1, 0.36, 1]
                 }
               }}
-
               exit={{
                 opacity: 0,
                 y: 120,
@@ -103,7 +101,7 @@ const WhyUpvc = () => {
               <img
                 src="/windowCROP.png"
                 alt="uPVC Window"
-                className="w-[85%] md:w-[70%] lg:w-[60%] object-contain "
+                className="w-[90%] sm:w-[85%] md:w-[70%] lg:w-[60%] object-contain"
               />
             </motion.div>
           </AnimatePresence>
@@ -111,7 +109,7 @@ const WhyUpvc = () => {
       </AnimatePresence>
 
       {/* Content */}
-      <div className="relative z-30 w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center h-full pt-[20vh] pb-24">
+      <div className="relative z-30 w-full max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center min-h-screen pt-[18vh] md:pt-[16vh] lg:pt-[14vh] pb-20 md:pb-24">
 
         <div className="flex-1 w-full max-w-4xl flex flex-col items-center">
 
@@ -139,7 +137,7 @@ const WhyUpvc = () => {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-secondary dark:text-white leading-[1.1] tracking-tight drop-shadow-2xl"
+              className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-extrabold text-secondary dark:text-white leading-[1.1] tracking-tight drop-shadow-2xl max-w-[900px]"
             >
               {features[activeIndex].title}
             </motion.h2>
@@ -148,16 +146,17 @@ const WhyUpvc = () => {
         </div>
 
         {/* Navigation */}
-        <div className="absolute bottom-12 left-1/2 -translate-x-1/2 z-40">
+        <div className="mt-10 sm:mt-12 md:absolute md:bottom-12 md:left-1/2 md:-translate-x-1/2 z-40">
           <div className="flex items-center gap-2 p-2 bg-white dark:bg-secondary rounded-full shadow-2xl border border-secondary/10 dark:border-white/10">
             {features.map((feature, index) => (
               <button
                 key={feature.id}
                 onClick={() => setActiveIndex(index)}
-                className={`relative flex items-center justify-center w-12 h-12 md:w-14 md:h-14 rounded-full transition-all duration-300 z-10 ${activeIndex === index
-                  ? 'text-white'
-                  : 'text-gray-600 hover:bg-gray-100'
-                  }`}
+                className={`relative flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full transition-all duration-300 z-10 ${
+                  activeIndex === index
+                    ? 'text-white'
+                    : 'text-gray-600 hover:bg-gray-100'
+                }`}
               >
                 {activeIndex === index && (
                   <motion.div

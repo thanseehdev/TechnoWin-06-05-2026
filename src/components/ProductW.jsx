@@ -115,7 +115,7 @@ const products = [
   },
   {
     id: 7,
-    name: "Top Hung (Awning) Windows",
+    name: "Top Hung Windows",
     subtitle: "Outward opening windows for all-weather ventilation",
     image: "/products/tophungW.png",
     badge: "All Weather",
@@ -147,7 +147,6 @@ export default function ProductPage2() {
 
   return (
     <>
-
 
       <main className="min-h-screen bg-white dark:bg-[#0a0a0a] text-slate-900 dark:text-white font-nunito ">
         {/* HEADER */}
@@ -236,16 +235,21 @@ export default function ProductPage2() {
               <div className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111111]">
                 <div className="grid lg:grid-cols-[1fr_1fr]">
                   {/* IMAGE */}
-                  <div className="relative min-h-[400px] bg-slate-50 dark:bg-[#1a1a1a] p-8 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800">
+                  {/* IMAGE */}
+                  <div className="relative h-[320px] md:h-[380px] w-full bg-slate-50 dark:bg-[#1a1a1a] p-6 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800">
+
                     <div className="absolute left-5 top-5 bg-[#B68D40] px-3 py-1.5 text-xs font-bold text-white">
                       {selected.badge}
                     </div>
 
-                    <img
-                      src={selected.image}
-                      alt={selected.name}
-                      className="max-h-[340px] w-full object-contain transition-all duration-300"
-                    />
+                    <div className="h-full w-full flex items-center justify-center overflow-hidden">
+                      <img
+                        src={selected.image}
+                        alt={selected.name}
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+
                   </div>
 
                   {/* INFO */}
