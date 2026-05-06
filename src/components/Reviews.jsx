@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
-import { Star, Quote } from 'lucide-react';
+import React, { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import { Star, Quote } from "lucide-react";
 
 const Reviews = () => {
   const [widgetLoaded, setWidgetLoaded] = useState(false);
@@ -9,53 +9,90 @@ const Reviews = () => {
   const reviews = [
     {
       id: 1,
-      author: 'Rajesh Kumar',
+      author: "Rajesh Kumar",
       rating: 5,
-      text: 'The structural integrity and acoustic performance are genuinely unmatched. A masterpiece of engineering for our home.',
-      role: 'Homeowner',
+      text: "The structural integrity and acoustic performance are genuinely unmatched. A masterpiece of engineering for our home.",
+      role: "Homeowner",
     },
     {
       id: 2,
-      author: 'Priya Sharma',
+      author: "Priya Sharma",
       rating: 5,
-      text: 'Architecturally stunning. The slim profiles allowed us to maximize views without compromising efficiency.',
-      role: 'Architect',
+      text: "Architecturally stunning. The slim profiles allowed us to maximize views without compromising efficiency.",
+      role: "Architect",
     },
     {
       id: 3,
-      author: 'Amit Patel',
+      author: "Amit Patel",
       rating: 5,
-      text: 'From consultation to final installation, everything was smooth and professional.',
-      role: 'Developer',
+      text: "From consultation to final installation, everything was smooth and professional.",
+      role: "Developer",
     },
   ];
 
   useEffect(() => {
-    // Prevent duplicate script load
-    if (document.querySelector('#jf-widget-script')) return;
+    let timer;
 
-    const script = document.createElement('script');
-    script.id = 'jf-widget-script';
-    script.src =
-       'https://www.jotform.com/website-widgets/embed/019dfbdf580d727ab82f6b583b8e259c9d17';
-    script.async = true;
+    const widgetId = "019dfbdf580d727ab82f6b583b8e259c9d17";
+    const scriptId = "jf-widget-script";
+    const widgetContainerId = `JFWebsiteWidget-${widgetId}`;
 
-    script.onload = () => {
-      setWidgetLoaded(true);
+    const checkWidgetLoaded = () => {
+      const iframe = document.querySelector(
+        `#${widgetContainerId} iframe, iframe[src*="jotform"]`
+      );
+
+      if (iframe) {
+        setWidgetLoaded(true);
+        setShowFallback(false);
+        return true;
+      }
+
+      return false;
     };
 
-    script.onerror = () => {
-      setShowFallback(true);
+    const loadScript = () => {
+      const existingScript = document.querySelector(`#${scriptId}`);
+
+      if (existingScript) {
+        setTimeout(() => {
+          if (!checkWidgetLoaded()) {
+            setShowFallback(true);
+          }
+        }, 3000);
+        return;
+      }
+
+      const script = document.createElement("script");
+      script.id = scriptId;
+      script.src =
+        "https://www.jotform.com/website-widgets/embed/019dfbdf580d727ab82f6b583b8e259c9d17";
+      script.async = true;
+
+      script.onload = () => {
+        setWidgetLoaded(true);
+        setShowFallback(false);
+
+        timer = setTimeout(() => {
+          if (!checkWidgetLoaded()) {
+            setShowFallback(true);
+          }
+        }, 5000);
+      };
+
+      script.onerror = () => {
+        setWidgetLoaded(false);
+        setShowFallback(true);
+      };
+
+      document.body.appendChild(script);
     };
 
-    document.body.appendChild(script);
+    loadScript();
 
-    // Fallback if widget doesn't appear in time
-    const timer = setTimeout(() => {
-      setShowFallback(true);
-    }, 5000); // 5 seconds
-
-    return () => clearTimeout(timer);
+    return () => {
+      if (timer) clearTimeout(timer);
+    };
   }, []);
 
   return (
@@ -64,8 +101,6 @@ const Reviews = () => {
 
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-
-          {/* LEFT SIDE */}
           <div className="lg:col-span-4">
             <div className="flex items-center gap-4 mb-4">
               <div className="w-12 h-[1px] bg-primary"></div>
@@ -98,16 +133,15 @@ const Reviews = () => {
             </div>
           </div>
 
-          {/* RIGHT SIDE */}
           <div className="lg:col-span-8">
-
-            {/* ✅ Show Widget */}
             {!showFallback && (
-              <div id="JFWebsiteWidget-019dfbdf580d727ab82f6b583b8e259c9d17"></div>
+              <div
+                id="JFWebsiteWidget-019dfbdf580d727ab82f6b583b8e259c9d17"
+                className="w-full min-h-[500px]"
+              ></div>
             )}
 
-            {/* ❌ Show Dummy ONLY if widget not loaded */}
-            {showFallback && !widgetLoaded && (
+            {showFallback && (
               <div className="flex overflow-x-auto hide-scrollbar gap-8 pb-8 snap-x">
                 {reviews.map((review, index) => (
                   <motion.div
@@ -147,9 +181,7 @@ const Reviews = () => {
                 ))}
               </div>
             )}
-
           </div>
-
         </div>
       </div>
     </section>
