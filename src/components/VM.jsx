@@ -78,7 +78,7 @@ const ServiceCoverage = () => {
             transition={{ duration: 0.8 }}
             className="relative group"
           >
-            <div className="relative rounded-xl overflow-hidden bg-[#eef3ef] p-6">
+            <div className="relative rounded-xl overflow-hidden  p-6">
 
               {/* MAP IMAGE */}
               <img
@@ -95,15 +95,15 @@ const ServiceCoverage = () => {
 
                 {/* main text */}
                 <h2 className="text-base md:text-lg font-medium text-white leading-relaxed">
-                  Trusted uPVC & System Aluminium
+                  Trusted uPVC Windows & Doors
                   <span className="block text-white/80">
-                    Windows & Doors Manufacturer
+                    Expert Fabricators & Manufacturers
                   </span>
                 </h2>
 
                 {/* location */}
                 <p className="text-[11px] tracking-widest uppercase text-primary/90 mt-3">
-                  Kochi · Ernakulam
+                  Kannur · Kerela
                 </p>
 
               </div>

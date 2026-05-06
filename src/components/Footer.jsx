@@ -15,13 +15,15 @@ const Footer = () => {
 
           {/* Company Info */}
           <div className="space-y-6">
-            <a href="#home" className="flex items-center gap-2">
-              <span className="text-2xl font-extrabold tracking-wider text-secondary dark:text-white">
-                TECHNO <span className="text-primary">WIN</span>
-              </span>
+            <a href="/" className="flex items-center gap-2">
+              <img
+                src="/technowinLOGO2.png"
+                alt="Technowin Logo"
+                className="h-16 md:h-20 w-auto object-contain"
+              />
             </a>
             <p className="text-sm leading-relaxed">
-              Leading manufacturer and installer of premium uPVC windows and doors. Crafted for decades, installed with perfection.
+              Leading manufacturer and installer of premium uPVC windows and doors
             </p>
             <div className="flex items-center gap-4">
               {/* Instagram */}

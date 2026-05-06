@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Footer from "./Footer";
 import Navbar from "./Navbar";
+import FloatingButtons from "../components/FloatingButtons"
 
 const products = [
   {
@@ -147,9 +148,9 @@ export default function ProductPage2() {
     <>
   
 
-      <main className="min-h-screen bg-white text-slate-900 font-nunito ">
+      <main className="min-h-screen bg-white dark:bg-[#0a0a0a] text-slate-900 dark:text-white font-nunito ">
         {/* HEADER */}
-        <section className="px-5 md:px-10 lg:px-16 py-10 border-b border-slate-200">
+        <section className="px-5 md:px-10 lg:px-16 py-10 border-b border-slate-200 dark:border-slate-800">
           <div className="max-w-7xl mx-auto grid lg:grid-cols-[1fr_0.7fr] gap-6 items-end">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-[#B68D40]">
@@ -162,7 +163,7 @@ export default function ProductPage2() {
             </div>
 
             <div className="lg:text-right">
-              <p className="text-slate-600 leading-relaxed">
+              <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
                 Explore durable, elegant and weather-resistant window systems for
                 homes, villas, offices and commercial projects.
               </p>
@@ -172,7 +173,7 @@ export default function ProductPage2() {
                   Get Quote
                 </button>
 
-                <button className="rounded-md border border-slate-300 bg-white px-5 py-3 text-sm font-bold text-slate-900 hover:bg-slate-50 transition">
+                <button className="rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-transparent px-5 py-3 text-sm font-bold text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-900 transition">
                   Site Visit
                 </button>
               </div>
@@ -184,8 +185,8 @@ export default function ProductPage2() {
         <section className="px-5 md:px-10 lg:px-16 py-10">
           <div className="max-w-7xl mx-auto grid lg:grid-cols-[300px_1fr] gap-6">
             {/* SIDEBAR */}
-            <aside className="lg:sticky lg:top-28 h-fit border border-slate-200 bg-white">
-              <div className="px-5 py-4 border-b border-slate-200">
+            <aside className="lg:sticky lg:top-28 h-fit border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111111]">
+              <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800">
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-slate-500">
                   Window Types
                 </p>
@@ -196,10 +197,10 @@ export default function ProductPage2() {
                   <button
                     key={product.id}
                     onClick={() => setSelected(product)}
-                    className={`w-full border-b border-slate-200 px-5 py-4 text-left transition last:border-b-0 ${
+                    className={`w-full border-b border-slate-200 dark:border-slate-800 px-5 py-4 text-left transition last:border-b-0 ${
                       selected.id === product.id
-                        ? "bg-slate-900 text-white"
-                        : "bg-white text-slate-700 hover:bg-slate-50"
+                        ? "bg-slate-900 dark:bg-white dark:text-slate-900 text-white"
+                        : "bg-white dark:bg-[#111111] text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-4">
@@ -234,10 +235,10 @@ export default function ProductPage2() {
             {/* CONTENT */}
             <div className="space-y-6">
               {/* PRODUCT HERO CARD */}
-              <div className="border border-slate-200 bg-white">
+              <div className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111111]">
                 <div className="grid lg:grid-cols-[1fr_1fr]">
                   {/* IMAGE */}
-                  <div className="relative min-h-[400px] bg-slate-50 p-8 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-slate-200">
+                  <div className="relative min-h-[400px] bg-slate-50 dark:bg-[#1a1a1a] p-8 flex items-center justify-center border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800">
                     <div className="absolute left-5 top-5 bg-[#B68D40] px-3 py-1.5 text-xs font-bold text-white">
                       {selected.badge}
                     </div>
@@ -259,30 +260,30 @@ export default function ProductPage2() {
                       {selected.name}
                     </h2>
 
-                    <p className="mt-4 text-lg font-bold text-slate-600 leading-snug">
+                    <p className="mt-4 text-lg font-bold text-slate-600 dark:text-slate-300 leading-snug">
                       {selected.subtitle}
                     </p>
 
-                    <p className="mt-5 text-slate-600 leading-relaxed">
+                    <p className="mt-5 text-slate-600 dark:text-slate-400 leading-relaxed">
                       {selected.description}
                     </p>
 
-                    <div className="mt-6 border-l-4 border-[#B68D40] bg-slate-50 px-5 py-4">
+                    <div className="mt-6 border-l-4 border-[#B68D40] bg-slate-50 dark:bg-[#1a1a1a] px-5 py-4">
                       <p className="text-xs font-bold uppercase tracking-[0.16em] text-slate-500">
                         Best Suitable For
                       </p>
 
-                      <p className="mt-2 font-black text-slate-900 leading-snug">
+                      <p className="mt-2 font-black text-slate-900 dark:text-white leading-snug">
                         {selected.best}
                       </p>
                     </div>
 
                     <div className="mt-7 flex flex-col sm:flex-row gap-3">
-                      <button className="rounded-md bg-slate-900 px-6 py-3 text-sm font-bold text-white hover:bg-slate-800 transition">
+                      <button className="rounded-md bg-slate-900 dark:bg-white dark:text-slate-900 px-6 py-3 text-sm font-bold text-white hover:bg-slate-800 dark:hover:bg-slate-200 transition">
                         Enquire Now
                       </button>
 
-                      <button className="rounded-md border border-slate-300 px-6 py-3 text-sm font-bold text-slate-900 hover:bg-slate-50 transition">
+                      <button className="rounded-md border border-slate-300 dark:border-slate-700 px-6 py-3 text-sm font-bold text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-900 transition">
                         Book Site Visit
                       </button>
                     </div>
@@ -291,7 +292,7 @@ export default function ProductPage2() {
               </div>
 
               {/* FINISH OPTIONS */}
-              <div className="border border-slate-200 bg-white p-6 md:p-8">
+              <div className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111111] p-6 md:p-8">
                 <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B68D40]">
@@ -311,8 +312,8 @@ export default function ProductPage2() {
                         title={color.name}
                         className={`h-10 w-10 rounded-full border transition ${
                           activeColor.value === color.value
-                            ? "border-slate-900 ring-2 ring-slate-900/20"
-                            : "border-slate-300"
+                            ? "border-slate-900 dark:border-white ring-2 ring-slate-900/20 dark:ring-white/20"
+                            : "border-slate-300 dark:border-slate-700"
                         }`}
                         style={{ backgroundColor: color.value }}
                       />
@@ -322,7 +323,7 @@ export default function ProductPage2() {
               </div>
 
               {/* FEATURES */}
-              <div className="border border-slate-200 bg-white p-6 md:p-8">
+              <div className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111111] p-6 md:p-8">
                 <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
                   <div>
                     <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B68D40]">
@@ -334,7 +335,7 @@ export default function ProductPage2() {
                     </h3>
                   </div>
 
-                  <p className="max-w-md text-sm text-slate-500 leading-relaxed">
+                  <p className="max-w-md text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
                     Practical performance benefits crafted for daily use,
                     comfort and long-term reliability.
                   </p>
@@ -344,13 +345,13 @@ export default function ProductPage2() {
                   {selected.features.map((feature, index) => (
                     <div
                       key={index}
-                      className="border border-slate-200 bg-slate-50 p-5"
+                      className="border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#1a1a1a] p-5"
                     >
                       <p className="text-xs font-bold text-[#B68D40]">
                         0{index + 1}
                       </p>
 
-                      <p className="mt-2 font-semibold text-slate-700 leading-relaxed">
+                      <p className="mt-2 font-semibold text-slate-700 dark:text-slate-300 leading-relaxed">
                         {feature}
                       </p>
                     </div>
@@ -360,7 +361,7 @@ export default function ProductPage2() {
 
               {/* IDEAL FOR + CTA */}
               <div className="grid md:grid-cols-[0.9fr_1.1fr] gap-6">
-                <div className="border border-slate-200 bg-white p-6 md:p-8">
+                <div className="border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111111] p-6 md:p-8">
                   <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#B68D40]">
                     Ideal For
                   </p>
@@ -369,9 +370,9 @@ export default function ProductPage2() {
                     {selected.idealFor.map((item) => (
                       <div
                         key={item}
-                        className="border border-slate-200 bg-slate-50 px-5 py-4"
+                        className="border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#1a1a1a] px-5 py-4"
                       >
-                        <p className="font-bold text-slate-800">{item}</p>
+                        <p className="font-bold text-slate-800 dark:text-slate-200">{item}</p>
                       </div>
                     ))}
                   </div>
@@ -402,6 +403,7 @@ export default function ProductPage2() {
       </main>
 
       <Footer />
+      <FloatingButtons/>
     </>
   );
 }
