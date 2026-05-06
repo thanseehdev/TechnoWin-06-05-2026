@@ -12,7 +12,7 @@ const FloatingButtons = () => {
       {/* Theme Toggle Button */}
       <motion.button
         onClick={toggleTheme}
-        className="w-14 h-14 bg-white dark:bg-secondary text-secondary dark:text-white rounded-full flex items-center justify-center shadow-lg hover:shadow-2xl hover:scale-110 transition-all duration-300 relative group z-50 border border-secondary/10 dark:border-white/10"
+        className="hidden sm:flex w-14 h-14 bg-white dark:bg-secondary text-secondary dark:text-white rounded-full items-center justify-center shadow-lg hover:shadow-2xl hover:scale-110 transition-all duration-300 relative group z-50 border border-secondary/10 dark:border-white/10"
         initial={{ opacity: 0, scale: 0 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.8 }}
