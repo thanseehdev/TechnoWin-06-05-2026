@@ -192,7 +192,7 @@ const Contact = () => {
             {/* Map */}
             <div className="w-full h-[300px] rounded-3xl overflow-hidden border border-secondary/5 dark:border-white/5 relative group grayscale hover:grayscale-0 transition-all duration-700 shadow-2xl">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18..."
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3903.4521200534946!2d75.54066257593908!3d11.943167488285578!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba43936564025df%3A0x4b7fc816fc813ff8!2sTECHNO%20WIN!5e0!3m2!1sen!2sin!4v1778064489220!5m2!1sen!2sin"
                 className="w-full h-full"
                 style={{ border: 0 }}
                 loading="lazy"

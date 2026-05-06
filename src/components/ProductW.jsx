@@ -2,6 +2,7 @@ import { useState } from "react";
 import Footer from "./Footer";
 import Navbar from "./Navbar";
 import FloatingButtons from "../components/FloatingButtons"
+import { HashLink } from "react-router-hash-link";
 
 const products = [
   {
@@ -146,7 +147,7 @@ export default function ProductPage2() {
 
   return (
     <>
-  
+
 
       <main className="min-h-screen bg-white dark:bg-[#0a0a0a] text-slate-900 dark:text-white font-nunito ">
         {/* HEADER */}
@@ -197,32 +198,29 @@ export default function ProductPage2() {
                   <button
                     key={product.id}
                     onClick={() => setSelected(product)}
-                    className={`w-full border-b border-slate-200 dark:border-slate-800 px-5 py-4 text-left transition last:border-b-0 ${
-                      selected.id === product.id
-                        ? "bg-slate-900 dark:bg-white dark:text-slate-900 text-white"
-                        : "bg-white dark:bg-[#111111] text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900"
-                    }`}
+                    className={`w-full border-b border-slate-200 dark:border-slate-800 px-5 py-4 text-left transition last:border-b-0 ${selected.id === product.id
+                      ? "bg-slate-900 dark:bg-white dark:text-slate-900 text-white"
+                      : "bg-white dark:bg-[#111111] text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-900"
+                      }`}
                   >
                     <div className="flex items-start justify-between gap-4">
                       <div>
                         <p className="text-sm font-bold">{product.name}</p>
                         <p
-                          className={`mt-1 text-xs ${
-                            selected.id === product.id
-                              ? "text-slate-300"
-                              : "text-slate-500"
-                          }`}
+                          className={`mt-1 text-xs ${selected.id === product.id
+                            ? "text-slate-300"
+                            : "text-slate-500"
+                            }`}
                         >
                           {product.badge}
                         </p>
                       </div>
 
                       <span
-                        className={`text-xs font-bold ${
-                          selected.id === product.id
-                            ? "text-[#E7C46D]"
-                            : "text-slate-400"
-                        }`}
+                        className={`text-xs font-bold ${selected.id === product.id
+                          ? "text-[#E7C46D]"
+                          : "text-slate-400"
+                          }`}
                       >
                         0{product.id}
                       </span>
@@ -282,10 +280,11 @@ export default function ProductPage2() {
                       <button className="rounded-md bg-slate-900 dark:bg-white dark:text-slate-900 px-6 py-3 text-sm font-bold text-white hover:bg-slate-800 dark:hover:bg-slate-200 transition">
                         Enquire Now
                       </button>
-
-                      <button className="rounded-md border border-slate-300 dark:border-slate-700 px-6 py-3 text-sm font-bold text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-900 transition">
-                        Book Site Visit
-                      </button>
+                      <HashLink smooth to="/#contact">
+                        <button className="rounded-md border border-slate-300 dark:border-slate-700 px-6 py-3 text-sm font-bold text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-900 transition">
+                          Book Site Visit
+                        </button>
+                      </HashLink>
                     </div>
                   </div>
                 </div>
@@ -310,11 +309,10 @@ export default function ProductPage2() {
                         key={color.name}
                         onClick={() => setActiveColor(color)}
                         title={color.name}
-                        className={`h-10 w-10 rounded-full border transition ${
-                          activeColor.value === color.value
-                            ? "border-slate-900 dark:border-white ring-2 ring-slate-900/20 dark:ring-white/20"
-                            : "border-slate-300 dark:border-slate-700"
-                        }`}
+                        className={`h-10 w-10 rounded-full border transition ${activeColor.value === color.value
+                          ? "border-slate-900 dark:border-white ring-2 ring-slate-900/20 dark:ring-white/20"
+                          : "border-slate-300 dark:border-slate-700"
+                          }`}
                         style={{ backgroundColor: color.value }}
                       />
                     ))}
@@ -392,9 +390,11 @@ export default function ProductPage2() {
                     and installation planning.
                   </p>
 
-                  <button className="mt-7 rounded-md bg-[#B68D40] px-6 py-3 text-sm font-bold text-white hover:bg-[#9f7932] transition">
-                    Contact Expert
-                  </button>
+                  <HashLink smooth to="/#contact">
+                    <button className="mt-7 rounded-md bg-[#B68D40] px-6 py-3 text-sm font-bold text-white hover:bg-[#9f7932] transition">
+                      Contact Expert
+                    </button>
+                  </HashLink>
                 </div>
               </div>
             </div>
@@ -403,7 +403,7 @@ export default function ProductPage2() {
       </main>
 
       <Footer />
-      <FloatingButtons/>
+      <FloatingButtons />
     </>
   );
 }

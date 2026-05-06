@@ -24,7 +24,7 @@ const WhyUpvc = () => {
       id: 'bug',
       icon: <Bug className="w-5 h-5 md:w-6 md:h-6" />,
       title: 'Fully Resistant to Termites and Pests.',
-      bg: '/S3-img.jpeg',
+      bg: '/S3-img.jpg',
       subtitle: 'What Makes Our Products Stand Out?'
     },
     {

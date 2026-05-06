@@ -1,16 +1,15 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
-export default function ScrollToTop() {
-  const { pathname } = useLocation();
+const ScrollToTop = () => {
+  const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: "instant"
-    });
-  }, [pathname]);
+    if (hash) return; // ⛔ DON'T scroll to top if hash exists
+    window.scrollTo(0, 0);
+  }, [pathname, hash]);
 
   return null;
-}
+};
+
+export default ScrollToTop;
