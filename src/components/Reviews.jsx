@@ -3,7 +3,6 @@ import { motion } from "framer-motion";
 import { Star, Quote } from "lucide-react";
 
 const Reviews = () => {
-  const [widgetLoaded, setWidgetLoaded] = useState(false);
   const [showFallback, setShowFallback] = useState(false);
 
   const reviews = [
@@ -31,67 +30,46 @@ const Reviews = () => {
   ];
 
   useEffect(() => {
-    let timer;
+    let loaded = false;
 
-    const widgetId = "019dfbdf580d727ab82f6b583b8e259c9d17";
+    const widgetId = "JFWebsiteWidget-019dfbdf580d727ab82f6b583b8e259c9d17";
     const scriptId = "jf-widget-script";
-    const widgetContainerId = `JFWebsiteWidget-${widgetId}`;
 
-    const checkWidgetLoaded = () => {
-      const iframe = document.querySelector(
-        `#${widgetContainerId} iframe, iframe[src*="jotform"]`
-      );
+    const existingScript = document.querySelector(`#${scriptId}`);
 
-      if (iframe) {
-        setWidgetLoaded(true);
-        setShowFallback(false);
-        return true;
-      }
+    if (existingScript) {
+      loaded = true;
+      setShowFallback(false);
+      return;
+    }
 
-      return false;
+    const script = document.createElement("script");
+    script.id = scriptId;
+    script.src =
+      "https://www.jotform.com/website-widgets/embed/019dfbdf580d727ab82f6b583b8e259c9d17";
+    script.async = true;
+
+    script.onload = () => {
+      loaded = true;
+      setShowFallback(false);
     };
 
-    const loadScript = () => {
-      const existingScript = document.querySelector(`#${scriptId}`);
+    script.onerror = () => {
+      setShowFallback(true);
+    };
 
-      if (existingScript) {
-        setTimeout(() => {
-          if (!checkWidgetLoaded()) {
-            setShowFallback(true);
-          }
-        }, 3000);
-        return;
-      }
+    document.body.appendChild(script);
 
-      const script = document.createElement("script");
-      script.id = scriptId;
-      script.src =
-        "https://www.jotform.com/website-widgets/embed/019dfbdf580d727ab82f6b583b8e259c9d17";
-      script.async = true;
+    const timer = setTimeout(() => {
+      const widgetContainer = document.getElementById(widgetId);
 
-      script.onload = () => {
-        setWidgetLoaded(true);
-        setShowFallback(false);
-
-        timer = setTimeout(() => {
-          if (!checkWidgetLoaded()) {
-            setShowFallback(true);
-          }
-        }, 5000);
-      };
-
-      script.onerror = () => {
-        setWidgetLoaded(false);
+      if (!loaded || !widgetContainer || widgetContainer.children.length === 0) {
         setShowFallback(true);
-      };
-
-      document.body.appendChild(script);
-    };
-
-    loadScript();
+      }
+    }, 6000);
 
     return () => {
-      if (timer) clearTimeout(timer);
+      clearTimeout(timer);
     };
   }, []);
 
