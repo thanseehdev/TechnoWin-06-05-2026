@@ -103,7 +103,7 @@ const WhyUpvc = () => {
               <img
                 src="/windowCROP.png"
                 alt="uPVC Window"
-                className="w-[85%] md:w-[70%] lg:w-[60%] object-contain"
+                className="w-[85%] md:w-[70%] lg:w-[60%] object-contain border border-red-500"
               />
             </motion.div>
           </AnimatePresence>
